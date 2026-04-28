@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calidad del Agua — Trucha Arcoíris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Tokens ─────────────────────────────────────────── */
+    :root {
+      --c-primary:   #005F73;
+      --c-secondary: #0A9396;
+      --c-accent:    #94D2BD;
+      --c-accent2:   #E9D8A6;
+      --c-danger:    #AE2012;
+      --c-warn:      #CA6702;
+      --c-safe:      #0A9396;
+      --c-bg:        #F4F9FB;
+      --c-surface:   #FFFFFF;
+      --c-text:      #0D2B33;
+      --c-muted:     #5A7D87;
+      --r-card:      1.25rem;
+      --shadow-idle: 0 2px 12px rgba(0,95,115,.08);
+      --shadow-hover: 0 12px 40px rgba(0,95,115,.18);
+      --transition:  all 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─── Reset & Base ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--c-bg);
+      color: var(--c-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Hero Header ────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-secondary) 100%);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      color: var(--c-accent);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 2rem;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.7rem, 5vw, 3rem);
+      color: #fff;
+      line-height: 1.15;
+      max-width: 700px;
+      margin: 0 auto .75rem;
+    }
+    header h1 em { color: var(--c-accent); font-style: italic; }
+    header p.subtitle {
+      color: rgba(255,255,255,.75);
+      font-size: .9rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .header-fish {
+      width: 64px; height: 64px;
+      margin: 1.25rem auto .5rem;
+      opacity: .9;
+      animation: floatFish 3s ease-in-out infinite;
+    }
+    @keyframes floatFish {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    /* ─── Instruction strip ──────────────────────────────── */
+    .hint-strip {
+      text-align: center;
+      padding: .6rem 1.5rem;
+      background: var(--c-accent);
+      color: var(--c-primary);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+
+    /* ─── Grid ───────────────────────────────────────────── */
+    main { padding: 2rem 1rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-bottom: 1.2rem;
+      padding-left: .25rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--c-accent), transparent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── Card ───────────────────────────────────────────── */
+    .card {
+      background: var(--c-surface);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-idle);
+      padding: 1.6rem 1.5rem 1.5rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;   /* equal-height base */
+    }
+    /* subtle tinted top stripe */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--c-primary), var(--c-secondary));
+      border-radius: var(--r-card) var(--r-card) 0 0;
+      transition: var(--transition);
+    }
+    /* inner-shadow overlay (effect #39) – hidden initially */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--r-card);
+      box-shadow: inset 0 0 0 0 rgba(0,95,115,0);
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    /* hover / active states (effect #15 + #39) */
+    .card:hover,
+    .card.is-open {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: var(--shadow-hover);
+    }
+    .card:hover::after,
+    .card.is-open::after {
+      box-shadow: inset 0 4px 20px rgba(0,95,115,.08);
+    }
+    .card:hover::before,
+    .card.is-open::before { height: 6px; }
+
+    /* ─── Card: icon row ─────────────────────────────────── */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: .9rem;
+    }
+    .card-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      border-radius: .75rem;
+      display: flex; align-items: center; justify-content: center;
+      padding: 9px;
+      transition: var(--transition);
+    }
+    .card:hover .card-icon,
+    .card.is-open .card-icon { transform: rotate(-6deg) scale(1.1); }
+    .card-icon svg { width: 100%; height: 100%; }
+    .card-icon svg .st0,.card-icon svg .st1 { fill: #fff !important; stroke: none !important; }
+    /* fish icon is stroked */
+    .card-icon.fish-icon svg .st0 { fill: none !important; stroke: #fff !important; stroke-width: 2px !important; }
+
+    .card-meta { flex: 1; }
+    .card-number {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: var(--c-secondary);
+      text-transform: uppercase;
+      margin-bottom: .2rem;
+    }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--c-text);
+    }
+
+    /* ─── Card: teaser (always visible) ─────────────────── */
+    .card-teaser {
+      font-size: .82rem;
+      color: var(--c-muted);
+      line-height: 1.5;
+      flex: 1;
+      transition: var(--transition);
+    }
+
+    /* ─── Card: reveal (hidden until hover/click) ────────── */
+    .card-reveal {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1), opacity .3s ease;
+      margin-top: 0;
+    }
+    .card:hover .card-reveal,
+    .card.is-open .card-reveal {
+      max-height: 300px;
+      opacity: 1;
+      margin-top: .75rem;
+    }
+
+    /* ─── Value badge ────────────────────────────────────── */
+    .val-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .45rem .9rem;
+      border-radius: .6rem;
+      font-size: .8rem;
+      font-weight: 600;
+      margin-bottom: .7rem;
+    }
+    .val-badge.safe    { background: #E6F7F5; color: var(--c-safe); }
+    .val-badge.warn    { background: #FDF3E3; color: var(--c-warn); }
+    .val-badge.danger  { background: #FDEAE8; color: var(--c-danger); }
+    .val-badge.neutral { background: #EEF5F8; color: var(--c-primary); }
+    .val-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .safe .dot    { background: var(--c-safe); }
+    .warn .dot    { background: var(--c-warn); }
+    .danger .dot  { background: var(--c-danger); }
+    .neutral .dot { background: var(--c-primary); }
+
+    .card-desc {
+      font-size: .79rem;
+      color: var(--c-muted);
+      line-height: 1.55;
+    }
+
+    /* ─── Mini bar chart ─────────────────────────────────── */
+    .mini-bar-wrap { margin: .6rem 0 .5rem; }
+    .mini-bar-track {
+      height: 8px;
+      background: #E9F4F6;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      width: 0;
+      transition: width .7s cubic-bezier(.4,0,.2,1) .1s;
+    }
+    .card:hover .mini-bar-fill,
+    .card.is-open .mini-bar-fill { width: var(--fill); }
+    .mini-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .67rem;
+      color: var(--c-muted);
+      margin-top: .3rem;
+    }
+
+    /* ─── Big stat number ────────────────────────────────── */
+    .big-stat {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--c-primary);
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+    .big-stat span { font-size: 1rem; color: var(--c-muted); }
+
+    /* ─── Wide card (spans 2 cols on large screens) ──────── */
+    .card.wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      min-height: auto;
+    }
+    .card.wide .card-body { flex: 1; min-width: 220px; }
+    .card.wide .card-visual { flex: 2; min-width: 260px; }
+
+    /* ─── Gauge SVG ──────────────────────────────────────── */
+    .gauge-wrap { display: flex; align-items: center; justify-content: center; }
+    .gauge-arc-bg { stroke: #E2EFF2; }
+    .gauge-arc-fg {
+      stroke: var(--c-secondary);
+      stroke-dasharray: 226;
+      stroke-dashoffset: 226;
+      transition: stroke-dashoffset .8s cubic-bezier(.4,0,.2,1) .15s;
+    }
+    .card:hover .gauge-arc-fg,
+    .card.is-open .gauge-arc-fg { stroke-dashoffset: var(--dash-offset); }
+    .gauge-label {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      fill: var(--c-primary);
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    .gauge-sub {
+      font-size: .55rem;
+      fill: var(--c-muted);
+      font-family: 'DM Sans', sans-serif;
+      text-anchor: middle;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      font-size: .75rem;
+      color: var(--c-muted);
+      border-top: 1px solid #D9EDF2;
+    }
+    footer strong { color: var(--c-primary); }
+
+    /* ─── Mobile overrides ───────────────────────────────── */
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { flex-direction: column; }
+      header h1 { font-size: 1.5rem; }
+    }
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .card.wide { grid-column: span 2; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="header-badge">Acuicultura · Water Quality</div>
+  <div class="header-fish">
+    <!-- pez SVG inline, coloured white -->
+    <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2" stroke-miterlimit="10">
+      <path d="M19.3,32.21c-0.85,0.78,0.66,4.26,1.91,6.34c1.88,3.12,4.28,4.95,5.85,5.93c-1.09,0.49-2.81,1.45-4.34,3.3c-2.88,3.46-3.05,7.56-3.05,8.77c1.59-0.55,4.14-1.65,6.71-3.91c2.54-2.23,4.03-4.65,4.84-6.21c0.04-0.04,0.12-0.11,0.24-0.15c0.69-0.24,1.62,0.99,1.79,1.2c1.25,1.56,5.57,3.68,10,5.86c2.47,1.21,7.29,3.58,13.12,4.04c7.67,0.6,13.36-2.33,17.11-4.22c3.18-1.61,10.62-5.36,10.24-9.44c-0.09-0.98-0.6-1.67-1.19-2.38c-5.29-6.36-12.77-9.07-13.29-9.26c-2.36-0.83-7.06-2.43-13.08-2.07c-1.25,0.07-5.82,0.45-11.23,2.93c-5.89,2.7-9.89,6.58-12.23,9.3c-0.16,0.06-0.41,0.12-0.72,0.08c-0.68-0.1-1.12-0.7-1.26-0.89c-1.11-1.48-4.77-5.62-7.56-7.65C22.32,33.18,20.04,31.53,19.3,32.21z"/>
+      <path d="M69.22,32.08c-0.13,0.1-0.26,0.19-0.38,0.3c-3.33,2.81-4.98,9.16-2.93,14.32c1.74,4.36,5.46,6.2,6.52,6.68"/>
+      <ellipse cx="73.94" cy="41.51" rx="1.48" ry="1.93"/>
+    </svg>
+  </div>
+  <h1>Parámetros críticos de<br/><em>calidad del agua</em></h1>
+  <p class="subtitle">Rangos, umbrales y concentraciones esenciales para el cultivo sostenible de trucha arcoíris (<em>Oncorhynchus mykiss</em>)</p>
+</header>
+
+<div class="hint-strip">↕ Pasa el cursor o toca cada tarjeta para revelar los datos</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main>
+
+  <!-- ── SECCIÓN OXÍGENO ── -->
+  <p class="section-label">Oxígeno Disuelto (DO)</p>
+  <div class="grid">
+
+    <!-- Card 1 -->
+    <article class="card" tabindex="0" aria-label="Rango óptimo de oxígeno disuelto">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- gotaaaaaa (water drop) -->
+          <svg viewBox="0 0 609.3 619.2" xmlns="http://www.w3.org/2000/svg">
+            <path class="st0" d="M333.4,543.3c-115.7,0-199.8-66.3-199.8-139.9c0-14.7,0-29.4,0-44.2h10.5c10.5-44.2,147.2-213.5,189.3-272.4c42.1,58.9,168.2,228.2,189.3,265c0,7.4,0,7.4,0,7.4c10.5,14.7,10.5,29.4,10.5,44.2C533.2,477.1,438.6,543.3,333.4,543.3z M554.2,352v-7.4C533.2,300.4,354.5,64.9,344,57.5c0-7.4-10.5-7.4-10.5-7.4c-10.5,0-10.5,0-21,7.4c0,7.4-189.3,242.9-210.3,287.1c0,7.4,0,7.4,0,7.4c0,14.7-10.5,36.8-10.5,51.5c0,88.3,105.1,161.9,241.8,161.9c126.2,0,231.3-73.6,231.3-161.9C564.8,388.8,564.8,366.7,554.2,352z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 01</div>
+          <h2 class="card-title">Rango óptimo de oxígeno disuelto</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Concentración de O₂ necesaria para la eficiencia metabólica de la trucha</p>
+      <div class="card-reveal">
+        <span class="val-badge safe"><span class="dot"></span>Óptimo: 7 – 9 mg/L</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:78%; background: linear-gradient(90deg,var(--c-secondary),var(--c-accent));"></div>
+          </div>
+          <div class="mini-bar-labels"><span>0 mg/L</span><span>9 mg/L</span><span>15 mg/L</span></div>
+        </div>
+        <p class="card-desc">Mantener el DO entre 7 y 9 mg/L garantiza procesos fisiológicos eficientes, mejor conversión alimenticia y crecimiento sostenido.</p>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card" tabindex="0">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- nuvesss (cloud/air) -->
+          <svg viewBox="0 0 871.3 630.5" xmlns="http://www.w3.org/2000/svg">
+            <path class="st0" d="M517.5,266.5c-16.8-44.5-50.5-71.3-92.6-71.3c-8.4,0-16.8,0-16.8,0c-25.2-44.5-67.3-71.3-117.8-71.3c-58.9,0-109.4,44.5-126.2,106.9c-58.9,8.9-101,71.3-101,133.6C63,435.7,113.5,507,180.8,507c319.8,0,319.8,0,319.8,0c58.9,0,117.8-62.3,117.8-124.7C618.5,319.9,576.4,266.5,517.5,266.5z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 02</div>
+          <h2 class="card-title">Umbral de estrés por hipoxia</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Nivel crítico que desencadena respuesta fisiológica de estrés en la trucha</p>
+      <div class="card-reveal">
+        <span class="val-badge warn"><span class="dot"></span>Alerta: &lt; 5 mg/L</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:33%; background: linear-gradient(90deg,var(--c-warn),#F4C662);"></div>
+          </div>
+          <div class="mini-bar-labels"><span>0 mg/L</span><span>5 mg/L</span><span>15 mg/L</span></div>
+        </div>
+        <p class="card-desc">Por debajo de 5 mg/L las truchas entran en hipoxia subletal: estrés, disminución del apetito y reducción en la tasa de crecimiento.</p>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card" tabindex="0">
+      <div class="card-top">
+        <div class="card-icon" style="background:linear-gradient(135deg,#AE2012,#E63946);">
+          <!-- gotaaaaaa again for danger -->
+          <svg viewBox="0 0 609.3 619.2" xmlns="http://www.w3.org/2000/svg">
+            <path class="st0" d="M333.4,543.3c-115.7,0-199.8-66.3-199.8-139.9c0-14.7,0-29.4,0-44.2h10.5c10.5-44.2,147.2-213.5,189.3-272.4c42.1,58.9,168.2,228.2,189.3,265c0,7.4,0,7.4,0,7.4c10.5,14.7,10.5,29.4,10.5,44.2C533.2,477.1,438.6,543.3,333.4,543.3z M554.2,352v-7.4C533.2,300.4,354.5,64.9,344,57.5c0-7.4-10.5-7.4-10.5-7.4c-10.5,0-10.5,0-21,7.4c0,7.4-189.3,242.9-210.3,287.1c0,7.4,0,7.4,0,7.4c0,14.7-10.5,36.8-10.5,51.5c0,88.3,105.1,161.9,241.8,161.9c126.2,0,231.3-73.6,231.3-161.9C564.8,388.8,564.8,366.7,554.2,352z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 03</div>
+          <h2 class="card-title">Umbral letal por déficit de oxígeno</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Concentración mínima absoluta antes del colapso respiratorio</p>
+      <div class="card-reveal">
+        <span class="val-badge danger"><span class="dot"></span>Letal: &lt; 3 mg/L</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:20%; background: linear-gradient(90deg,var(--c-danger),#E63946);"></div>
+          </div>
+          <div class="mini-bar-labels"><span>0 mg/L</span><span>3 mg/L</span><span>15 mg/L</span></div>
+        </div>
+        <p class="card-desc">Con niveles inferiores a 3 mg/L el sistema respiratorio del pez colapsa, provocando mortalidad masiva en cortos periodos.</p>
+      </div>
+    </article>
+
+  </div><!-- /grid -->
+
+  <!-- ── SECCIÓN pH Y COMPUESTOS NITROGENADOS ── -->
+  <p class="section-label">pH y Compuestos Nitrogenados</p>
+  <div class="grid">
+
+    <!-- Card 4 -->
+    <article class="card" tabindex="0">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- lupavvvv (magnifier / research) -->
+          <svg viewBox="0 0 581.1 524.1" xmlns="http://www.w3.org/2000/svg">
+            <path class="st1" d="M350.3,328.3c-77.5,0-137.5-57.1-137.5-127.5S272.8,73.2,350.3,73.2c74,0,133.9,57.1,133.9,127.5S424.3,328.3,350.3,328.3z M142.3,429c-3.5,3.4-10.6,6.7-17.6,6.7c-10.6,0-21.1-10.1-21.1-23.5c0-6.7,3.5-10.1,7-16.8c109.3-104.1,109.3-104.1,109.3-104.1c7,13.4,21.1,23.5,31.7,33.6L142.3,429z M350.3,46.3c-91.6,0-162.1,70.5-162.1,154.4c0,26.9,7,50.3,17.6,73.8C93,382,93,382,93,382c-7,6.7-14.1,16.8-14.1,30.2c0,26.9,21.1,47,45.8,47c14.1,0,28.2-6.7,35.2-13.4c112.8-107.4,112.8-107.4,112.8-107.4c24.7,10.1,49.3,16.8,77.5,16.8c88.1,0,162.1-70.5,162.1-154.4S438.4,46.3,350.3,46.3z"/>
+            <path class="st1" d="M351,106c-54.8,0-98.7,41.8-98.7,94c0,3.5,3.7,7,7.3,7c3.7,0,7.3-3.5,7.3-7c0-45.2,36.5-80,84.1-80c3.7,0,7.3-3.5,7.3-7S354.6,106,351,106z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 04</div>
+          <h2 class="card-title">Intervalo óptimo de pH</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Rango de pH para la actividad de bacterias nitrificantes</p>
+      <div class="card-reveal">
+        <span class="val-badge safe"><span class="dot"></span>Óptimo: 6.5 – 8.5</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:72%; background: linear-gradient(90deg,var(--c-secondary),var(--c-accent));"></div>
+          </div>
+          <div class="mini-bar-labels"><span>pH 4</span><span>pH 7</span><span>pH 10</span></div>
+        </div>
+        <p class="card-desc">Este rango favorece bacterias nitrificantes que transforman compuestos tóxicos, manteniendo el equilibrio químico del sistema acuícola.</p>
+      </div>
+    </article>
+
+    <!-- Card 5 – NH3 gauge card -->
+    <article class="card" tabindex="0">
+      <div class="card-top">
+        <div class="card-icon" style="background:linear-gradient(135deg,#CA6702,#EE9B00);">
+          <!-- tiempo / clock for management -->
+          <svg viewBox="0 0 803.5 692.7" xmlns="http://www.w3.org/2000/svg">
+            <path class="st0" d="M411.7,605.7c-148.9,0-268-117.8-268-265s119.1-274.8,268-274.8s268,127.6,268,274.8S560.6,605.7,411.7,605.7z M411.7,36.4C243,36.4,104,173.9,104,340.7c0,157,138.9,294.5,307.7,294.5s307.7-137.4,307.7-294.5C719.4,173.9,580.4,36.4,411.7,36.4z"/>
+            <path class="st0" d="M522.2,362c-88.7-39.2-88.7-39.2-88.7-39.2c-49.3-176.6-49.3-176.6-49.3-176.6c0-9.8-9.9-19.6-19.7-19.6c-9.9,0-19.7,9.8-19.7,19.6c49.3,186.4,49.3,186.4,49.3,186.4c0,9.8,0,19.6,9.9,19.6c98.6,39.2,98.6,39.2,98.6,39.2h9.9c0,0,9.9,0,9.9-9.8C532.1,381.6,532.1,371.8,522.2,362z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 05</div>
+          <h2 class="card-title">Amoníaco no ionizado (NH₃)</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Concentración máxima segura antes de daño branquial</p>
+      <div class="card-reveal">
+        <span class="val-badge warn"><span class="dot"></span>Máx. seguro: &lt; 0.02 mg/L</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:10%; background:linear-gradient(90deg,var(--c-warn),#EE9B00);"></div>
+          </div>
+          <div class="mini-bar-labels"><span>0</span><span>0.02 mg/L</span><span>0.2 mg/L</span></div>
+        </div>
+        <p class="card-desc">El NH₃ en forma no ionizada es altamente tóxico y afecta directamente las branquias, comprometiendo el intercambio gaseoso.</p>
+      </div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="card" tabindex="0">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- datos (clipboard/data) -->
+          <svg viewBox="0 0 869.4 645.6" xmlns="http://www.w3.org/2000/svg">
+            <path class="st0" d="M699.3,571.9c0,7.8-9.2,15.6-18.4,15.6c-405.1,0-405.1,0-405.1,0s-9.2-7.8-9.2-15.6c0-445.8,0-445.8,0-445.8c0-7.8,9.2-7.8,9.2-7.8c128.9,0,128.9,0,128.9,0c-9.2,0-18.4,7.8-18.4,15.6c0,23.5,18.4,39.1,46,39.1c101.3,0,101.3,0,101.3,0c18.4,0,36.8-15.6,36.8-39.1c0-7.8,0-15.6-9.2-15.6c119.7,0,119.7,0,119.7,0c9.2,0,18.4,0,18.4,7.8V571.9z M459.9,79.1c0-7.8,9.2-15.6,18.4-15.6c18.4,0,27.6,7.8,27.6,15.6c0,15.6,0,15.6,0,15.6c-46,0-46,0-46,0V79.1z M432.3,126.1c101.3,0,101.3,0,101.3,0c9.2,0,9.2,7.8,9.2,7.8c0,7.8,0,15.6-9.2,15.6c-101.3,0-101.3,0-101.3,0c-9.2,0-18.4-7.8-18.4-15.6C413.9,133.9,423.1,126.1,432.3,126.1z M680.9,94.8c-147.3,0-147.3,0-147.3,0c0-15.6,0-15.6,0-15.6c0-23.5-27.6-39.1-55.2-39.1c-27.6,0-46,15.6-46,39.1c0,15.6,0,15.6,0,15.6c-156.5,0-156.5,0-156.5,0c-18.4,0-36.8,15.6-36.8,31.3c0,445.8,0,445.8,0,445.8c0,23.5,18.4,31.3,36.8,31.3c405.1,0,405.1,0,405.1,0c27.6,0,46-7.8,46-31.3c0-445.8,0-445.8,0-445.8C726.9,110.4,708.5,94.8,680.9,94.8z"/>
+            <path class="st0" d="M653.7,220.7c-340.8,0-340.8,0-340.8,0c-9.2,0-9.2,7-9.2,14c0,7,0,7,9.2,7c340.8,0,340.8,0,340.8,0c9.2,0,18.4,0,18.4-7C672.1,227.7,662.9,220.7,653.7,220.7z"/>
+            <path class="st0" d="M653.7,313.2c-340.8,0-340.8,0-340.8,0c-9.2,0-9.2,7-9.2,7c0,7,0,14,9.2,14c340.8,0,340.8,0,340.8,0c9.2,0,18.4-7,18.4-14C672.1,320.2,662.9,313.2,653.7,313.2z"/>
+            <path class="st0" d="M653.7,493.9c-340.8,0-340.8,0-340.8,0c-9.2,0-9.2,7-9.2,14c0,0,0,7,9.2,7c340.8,0,340.8,0,340.8,0c9.2,0,18.4-7,18.4-7C672.1,500.9,662.9,493.9,653.7,493.9z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 06</div>
+          <h2 class="card-title">Nitritos (NO₂⁻)</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Límite seguro para evitar metahemoglobinemia</p>
+      <div class="card-reveal">
+        <span class="val-badge warn"><span class="dot"></span>Límite: &lt; 0.5 mg/L</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:25%; background:linear-gradient(90deg,var(--c-warn),#EE9B00);"></div>
+          </div>
+          <div class="mini-bar-labels"><span>0</span><span>0.5 mg/L</span><span>2 mg/L</span></div>
+        </div>
+        <p class="card-desc">Superar 0.5 mg/L interfiere con la hemoglobina del pez, generando metahemoglobinemia e impidiendo el transporte eficiente de O₂ en sangre.</p>
+      </div>
+    </article>
+
+  </div><!-- /grid -->
+
+  <!-- ── SECCIÓN NITRATOS E INNOVACIÓN ── -->
+  <p class="section-label">Nitratos e Innovación</p>
+  <div class="grid">
+
+    <!-- Card 7 -->
+    <article class="card" tabindex="0">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- ubiiiii (location) -->
+          <svg viewBox="0 0 592.3 679.5" xmlns="http://www.w3.org/2000/svg">
+            <path class="st0" d="M321.4,523.4h-3.8c-52.8-57.2-143.4-148.1-143.4-232.3c0-70.7,67.9-127.9,147.2-127.9s143.4,57.2,143.4,127.9C464.8,375.3,374.2,466.2,321.4,523.4z M321.4,136.3c-98.1,0-173.6,70.7-173.6,154.9c0,90.9,86.8,185.2,151,249.1c0,0,7.5,10.1,22.6,10.1c11.3,0,22.6-10.1,22.6-10.1c64.2-64,151-158.2,151-249.1C495,207,415.7,136.3,321.4,136.3z"/>
+            <path class="st0" d="M323.9,223.5c38.3,0,72.8,30.6,72.8,64.6c0,37.4-34.5,64.6-72.8,64.6c-42.1,0-72.8-27.2-72.8-64.6C251.2,254.1,281.8,223.5,323.9,223.5z M323.9,366.3c46,0,88.1-34,88.1-78.2c0-40.8-42.1-78.2-88.1-78.2c-49.8,0-88.1,37.4-88.1,78.2C235.8,332.3,274.1,366.3,323.9,366.3z"/>
+          </svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-number">Parámetro 07</div>
+          <h2 class="card-title">Nitratos (NO₃⁻)</h2>
+        </div>
+      </div>
+      <p class="card-teaser">Concentración máxima tolerable antes de eutrofización</p>
+      <div class="card-reveal">
+        <span class="val-badge neutral"><span class="dot"></span>Máximo tolerable: 50 mg/L</span>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-track">
+            <div class="mini-bar-fill" style="--fill:50%; background:linear-gradient(90deg,var(--c-primary),var(--c-secondary));"></div>
+          </div>
+          <div class="mini-bar-labels"><span>0</span><span>50 mg/L</span><span>100 mg/L</span></div>
+        </div>
+        <p class="card-desc">Aunque menos tóxicos, niveles elevados de NO₃⁻ promueven eutrofización, proliferación de algas y deterioro progresivo de la calidad del agua.</p>
+      </div>
+    </article>
+
+    <!-- Card 8 – big impact stat, wide -->
+    <article class="card wide" tabindex="0">
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon" style="background:linear-gradient(135deg,#005F73,#0A9396);">
+            <!-- graficas (bar chart) -->
+            <svg viewBox="0 0 735.6 660.8" xmlns="http://www.w3.org/2000/svg">
+              <path class="st0" d="M697.4,557.8c-604.1,0-604.1,0-604.1,0c-9.3,0-18.6,9.4-18.6,9.4c0,9.4,9.3,18.8,18.6,18.8c604.1,0,604.1,0,604.1,0c9.3,0,9.3-9.4,9.3-18.8C706.6,567.2,706.6,557.8,697.4,557.8z"/>
+              <path class="st0" d="M139.1,354.4c76.9,0,76.9,0,76.9,0c0,167,0,167,0,167c-76.9,0-76.9,0-76.9,0V354.4z M129.5,539c96.1,0,96.1,0,96.1,0c9.6,0,9.6,0,9.6-8.8c0-184.6,0-184.6,0-184.6c0-8.8,0-8.8-9.6-8.8c-96.1,0-96.1,0-96.1,0s-9.6,0-9.6,8.8c0,184.6,0,184.6,0,184.6C119.8,539,129.5,539,129.5,539z"/>
+              <path class="st0" d="M279.4,251.5c82.1,0,82.1,0,82.1,0c0,270.1,0,270.1,0,270.1c-82.1,0-82.1,0-82.1,0V251.5z M279.4,539c91.2,0,91.2,0,91.2,0s0,0,0-8.7c0-287.5,0-287.5,0-287.5c-91.2,0-91.2,0-91.2,0c-9.1,0-9.1,0-9.1,0c0,287.5,0,287.5,0,287.5C270.3,539,270.3,539,279.4,539z"/>
+              <path class="st0" d="M565.8,539c96.1,0,96.1,0,96.1,0s9.6,0,9.6-8.7c0-471.5,0-471.5,0-471.5l-9.6-8.7c-96.1,0-96.1,0-96.1,0c-9.6,0-9.6,8.7-9.6,8.7c0,471.5,0,471.5,0,471.5C556.2,539,556.2,539,565.8,539z"/>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <div class="card-number">Parámetro 08</div>
+            <h2 class="card-title">Innovación en alimentación</h2>
+          </div>
+        </div>
+        <p class="card-teaser">Impacto de la mejora en la formulación y manejo del alimento sobre la carga de nutrientes</p>
+        <div class="card-reveal">
+          <p class="card-desc">La mejora en la formulación y manejo del alimento ha permitido optimizar la sostenibilidad ambiental del cultivo, reduciendo significativamente la descarga de nutrientes contaminantes al sistema.</p>
+        </div>
+      </div>
+
+      <div class="card-visual" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;">
+        <!-- Gauge SVG -->
+        <svg width="150" height="150" viewBox="0 0 150 150" class="gauge-wrap" style="overflow:visible;">
+          <circle class="gauge-arc-bg" cx="75" cy="75" r="60" fill="none" stroke-width="12"
+            stroke-dasharray="226" stroke-dashoffset="0" transform="rotate(-90 75 75)"/>
+          <!-- offset 226*0.35 = 79.1 means 65% filled (offset = 226 - fill) → offset = 226*(1-0.65)=79.1 -->
+          <circle class="gauge-arc-fg" cx="75" cy="75" r="60" fill="none" stroke-width="12"
+            stroke-linecap="round"
+            transform="rotate(-90 75 75)"
+            style="--dash-offset:79.1;"/>
+          <text class="gauge-label" x="75" y="70">65%</text>
+          <text class="gauge-sub" x="75" y="90">reducción</text>
+          <text class="gauge-sub" x="75" y="103">de nutrientes</text>
+        </svg>
+        <p style="font-size:.72rem;color:var(--c-muted);text-align:center;max-width:160px;line-height:1.4;">Reducción en la carga de nutrientes contaminantes al sistema acuícola</p>
+      </div>
+    </article>
+
+  </div><!-- /grid -->
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>Diseñado por <strong>Nikoll Romina Yauri Mendoza</strong> &nbsp;·&nbsp; Fuente: <em>Trout farming focusing on water quality, feeding, growth, and management</em></p>
+  <p style="margin-top:.4rem;">© 2025 · Infografía Interactiva · Acuicultura Sostenible</p>
+</footer>
+
+<script defer>
+  /* ── Toggle open state on click (for touch devices) ── */
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('is-open');
+    });
+    /* Keyboard accessibility */
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.classList.toggle('is-open');
+      }
+    });
+  });
+
+  /*
+   * ── EXTERNAL DATA HOOK ──────────────────────────────────────
+   * To load data from a JSON file, uncomment the block below
+   * and place your 'data.json' in the same folder as this file.
+   *
+   * fetch('./data/parametros.json')
+   *   .then(res => res.json())
+   *   .then(data => {
+   *     // Update card content dynamically
+   *     data.parametros.forEach((param, i) => {
+   *       const cards = document.querySelectorAll('.card');
+   *       if (cards[i]) {
+   *         cards[i].querySelector('.card-title').textContent = param.titulo;
+   *         // ...etc
+   *       }
+   *     });
+   *   })
+   *   .catch(err => console.warn('No se pudo cargar data.json:', err));
+   * ─────────────────────────────────────────────────────────── */
+</script>
+
+</body>
+</html>
